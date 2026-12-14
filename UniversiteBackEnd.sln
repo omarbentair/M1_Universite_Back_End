@@ -8,13 +8,41 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "EntryPoints", "EntryPoints"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "UnitTests", "UnitTests", "{5BA9A9DB-7743-4C3D-83C0-1FB6D0B7BA2B}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UniversiteDomain", "UniversiteDomain\UniversiteDomain.csproj", "{F0C5C2EC-263D-4757-A351-CBFFC2AF7483}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UniversiteDomainUnitTest", "UniversiteDomainUnitTest\UniversiteDomainUnitTest.csproj", "{EFAE92AA-8219-44D1-996F-C12E94D23237}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UniversiteEFDataProvider", "UniversiteEFDataProvider\UniversiteEFDataProvider.csproj", "{86C0AD90-4088-4F60-B657-1F0C278171B0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UniversiteRestApi", "UniversiteRestApi\UniversiteRestApi.csproj", "{A921BF27-DA18-4AA2-8E53-BA25ED7B3305}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A921BF27-DA18-4AA2-8E53-BA25ED7B3305}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A921BF27-DA18-4AA2-8E53-BA25ED7B3305}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A921BF27-DA18-4AA2-8E53-BA25ED7B3305}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A921BF27-DA18-4AA2-8E53-BA25ED7B3305}.Release|Any CPU.Build.0 = Release|Any CPU
+		{86C0AD90-4088-4F60-B657-1F0C278171B0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{86C0AD90-4088-4F60-B657-1F0C278171B0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{86C0AD90-4088-4F60-B657-1F0C278171B0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{86C0AD90-4088-4F60-B657-1F0C278171B0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F0C5C2EC-263D-4757-A351-CBFFC2AF7483}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F0C5C2EC-263D-4757-A351-CBFFC2AF7483}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F0C5C2EC-263D-4757-A351-CBFFC2AF7483}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F0C5C2EC-263D-4757-A351-CBFFC2AF7483}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EFAE92AA-8219-44D1-996F-C12E94D23237}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EFAE92AA-8219-44D1-996F-C12E94D23237}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EFAE92AA-8219-44D1-996F-C12E94D23237}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EFAE92AA-8219-44D1-996F-C12E94D23237}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
+		{A921BF27-DA18-4AA2-8E53-BA25ED7B3305} = {257D35AF-1693-42F5-B098-A1A6CDBA43EC}
+		{86C0AD90-4088-4F60-B657-1F0C278171B0} = {5156FA03-DCBE-4BF9-A2B2-843412DC44D8}
+		{F0C5C2EC-263D-4757-A351-CBFFC2AF7483} = {5E04BA10-4D8A-4B93-A3FE-BA6A0AC56B37}
+		{EFAE92AA-8219-44D1-996F-C12E94D23237} = {5BA9A9DB-7743-4C3D-83C0-1FB6D0B7BA2B}
 	EndGlobalSection
 EndGlobal
