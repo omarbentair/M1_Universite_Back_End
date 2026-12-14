@@ -7,6 +7,8 @@ namespace UniversiteDomain.UseCases.ParcoursUseCases.UeDansParcours;
 
 public class AddUeDansParcoursUseCase(IRepositoryFactory repositoryFactory)
 {
+    public bool IsAuthorized(string? role) => role == UniversiteDomain.Securite.Roles.Responsable;
+
     public Task<Parcours> ExecuteAsync(Parcours parcours, Ue ue) => ExecuteAsync(parcours, [ue]);
 
     public async Task<Parcours> ExecuteAsync(Parcours parcours, List<Ue> ues)

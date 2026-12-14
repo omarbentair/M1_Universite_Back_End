@@ -18,9 +18,11 @@ public class EtudiantController(IRepositoryFactory repositoryFactory) : Controll
     [HttpGet("{id:long}")]
     public async Task<ActionResult<EtudiantDto>> GetUnEtudiant(long id)
     {
-        if (!await new EtudiantAuthorizationUseCase(repositoryFactory).IsAuthorizedAsync(User.FindFirstValue(ClaimTypes.Email), id))
+        var useCase = new GetEtudiantByIdUseCase(repositoryFactory);
+        if (!await new EtudiantAuthorizationUseCase(repositoryFactory)
+                .IsAuthorizedAsync(User.FindFirstValue(ClaimTypes.Email), (role, user) => useCase.IsAuthorized(role, user, id)))
             return Forbid();
-        var etudiant = await new GetEtudiantByIdUseCase(repositoryFactory).ExecuteAsync(id);
+        var etudiant = await useCase.ExecuteAsync(id);
         if (etudiant is null) return NotFound();
         return new EtudiantDto().ToDto(etudiant);
     }
@@ -29,7 +31,8 @@ public class EtudiantController(IRepositoryFactory repositoryFactory) : Controll
     public async Task<ActionResult<EtudiantCompletDto>> GetUnEtudiantCompletAsync(long id)
     {
         var useCase = new GetEtudiantCompletUseCase(repositoryFactory);
-        if (!await useCase.IsAuthorizedAsync(User.FindFirstValue(ClaimTypes.Email), id))
+        if (!await new EtudiantAuthorizationUseCase(repositoryFactory)
+                .IsAuthorizedAsync(User.FindFirstValue(ClaimTypes.Email), (role, user) => useCase.IsAuthorized(role, user, id)))
             return Forbid();
         var etudiant = await useCase.ExecuteAsync(id);
         if (etudiant is null) return NotFound();
@@ -41,7 +44,8 @@ public class EtudiantController(IRepositoryFactory repositoryFactory) : Controll
     public async Task<ActionResult<EtudiantDto>> PostAsync([FromBody] CreateEtudiantDto etudiantDto)
     {
         var useCase = new CreateEtudiantAvecCompteUseCase(repositoryFactory);
-        if (!await useCase.IsAuthorizedAsync(User.FindFirstValue(ClaimTypes.Email)))
+        if (!await new EtudiantAuthorizationUseCase(repositoryFactory)
+                .IsAuthorizedAsync(User.FindFirstValue(ClaimTypes.Email), (role, _) => useCase.IsAuthorized(role)))
             return Forbid();
         try
         {

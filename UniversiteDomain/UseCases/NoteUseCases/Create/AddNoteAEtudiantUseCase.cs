@@ -8,6 +8,8 @@ namespace UniversiteDomain.UseCases.NoteUseCases.Create;
 
 public class AddNoteAEtudiantUseCase(IRepositoryFactory repositoryFactory)
 {
+    public bool IsAuthorized(string? role) => role == UniversiteDomain.Securite.Roles.Scolarite;
+
     public async Task<Note> ExecuteAsync(long etudiantId, long ueId, double valeur)
     {
         if (!double.IsFinite(valeur) || valeur < 0 || valeur > 20)

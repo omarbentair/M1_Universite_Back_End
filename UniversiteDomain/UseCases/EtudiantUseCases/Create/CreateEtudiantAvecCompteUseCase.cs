@@ -9,8 +9,9 @@ public sealed class StudentAccountCreationException(string message, Exception? i
 
 public sealed class CreateEtudiantAvecCompteUseCase(IRepositoryFactory repositoryFactory)
 {
-    public Task<bool> IsAuthorizedAsync(string? email)
-        => new EtudiantAuthorizationUseCase(repositoryFactory).IsAuthorizedAsync(email);
+    public bool IsAuthorized(string? role)
+        => new CreateEtudiantUseCase(repositoryFactory).IsAuthorized(role)
+           && new CreateUniversiteUserUseCase(repositoryFactory).IsAuthorized(role);
 
     public async Task<Etudiant> ExecuteAsync(Etudiant etudiant, string initialPassword)
     {

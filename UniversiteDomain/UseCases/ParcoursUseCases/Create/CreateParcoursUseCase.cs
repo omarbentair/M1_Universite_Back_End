@@ -7,6 +7,8 @@ namespace UniversiteDomain.UseCases.ParcoursUseCases.Create;
 
 public class CreateParcoursUseCase(IRepositoryFactory repositoryFactory)
 {
+    public bool IsAuthorized(string? role) => role == UniversiteDomain.Securite.Roles.Responsable;
+
     private readonly IParcoursRepository parcoursRepository = repositoryFactory.ParcoursRepository();
     public Task<Parcours> ExecuteAsync(string nomParcours, int anneeFormation)
         => ExecuteAsync(new Parcours { NomParcours = nomParcours, AnneeFormation = anneeFormation });

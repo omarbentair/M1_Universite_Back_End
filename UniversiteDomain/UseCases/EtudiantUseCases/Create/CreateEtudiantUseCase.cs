@@ -7,6 +7,8 @@ namespace UniversiteDomain.UseCases.EtudiantUseCases.Create;
 
 public class CreateEtudiantUseCase(IRepositoryFactory repositoryFactory)
 {
+    public bool IsAuthorized(string? role) => role is UniversiteDomain.Securite.Roles.Responsable or UniversiteDomain.Securite.Roles.Scolarite;
+
     private readonly DataAdapters.IEtudiantRepository etudiantRepository = repositoryFactory.EtudiantRepository();
     public async Task<Etudiant> ExecuteAsync(string numEtud, string nom, string prenom, string email)
     {

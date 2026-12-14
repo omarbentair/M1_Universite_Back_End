@@ -6,6 +6,8 @@ namespace UniversiteDomain.UseCases.ParcoursUseCases.EtudiantDansParcours;
 
 public class AddEtudiantDansParcoursUseCase(IRepositoryFactory repositoryFactory)
 {
+    public bool IsAuthorized(string? role) => role == UniversiteDomain.Securite.Roles.Responsable;
+
     private readonly IParcoursRepository parcoursRepository = repositoryFactory.ParcoursRepository();
     private readonly IEtudiantRepository etudiantRepository = repositoryFactory.EtudiantRepository();
     public Task<Parcours> ExecuteAsync(Parcours parcours, Etudiant etudiant)

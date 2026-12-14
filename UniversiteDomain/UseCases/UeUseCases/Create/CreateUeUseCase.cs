@@ -6,6 +6,8 @@ namespace UniversiteDomain.UseCases.UeUseCases.Create;
 
 public class CreateUeUseCase(IRepositoryFactory repositoryFactory)
 {
+    public bool IsAuthorized(string? role) => role == UniversiteDomain.Securite.Roles.Responsable;
+
     public Task<Ue> ExecuteAsync(string numeroUe, string intitule)
         => ExecuteAsync(new Ue { NumeroUe = numeroUe, Intitule = intitule });
 
